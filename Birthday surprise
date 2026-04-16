@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ffe4ec, #e6f7ff, #f3e6ff);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1, p {
+  max-width: 600px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ffb6c1;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.gifts button {
+  display: block;
+  width: 200px;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+#noBtn {
+  position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<section id="home">
+  <h1>Hey… I made something for you 💖</h1>
+  <button onclick="scrollToSection('gifts')">Click to Begin ✨</button>
+</section>
+
+<section id="gifts" class="gifts">
+  <button onclick="show('letter')">💌 A Little Something</button>
+  <button onclick="show('memories')">🎥 Memories</button>
+  <button onclick="show('wish')">💫 Special Wish</button>
+  <button onclick="show('bonus')">🎀 One More Thing</button>
+</section>
+
+<section id="letter" class="hidden">
+  <div class="card">
+  <p>
+  I don’t know how to say everything perfectly…
+  but today felt like the right moment to tell you how much you truly mean to me.<br><br>
+
+  Somewhere between all the little conversations and moments,
+  you became someone really special to me… someone I think about, someone who makes my days feel lighter and happier.<br><br>
+
+  On your birthday, I just want you to know
+  that I’m really grateful you exist… and even more grateful that I have you in my life 💖<br><br>
+
+  I hope this year brings you everything you deserve,
+  and maybe… a little more of us too ✨<br><br>
+
+  Happy Birthday, my favorite person 🎂💕
+  </p>
+  <button onclick="back()">Back</button>
+  </div>
+</section>
+
+<section id="memories" class="hidden">
+  <div class="card">
+    <p>Some moments I want to keep forever… 💖</p>
+    <p>(Add your photos/videos here)</p>
+    <audio controls>
+      <source src="your-music.mp3" type="audio/mpeg">
+    </audio>
+    <br>
+    <button onclick="back()">Back</button>
+  </div>
+</section>
+
+<section id="wish" class="hidden">
+  <div class="card">
+    <p>
+💛 I Wish You Joy…<br>
+💜 I Wish You Peace…<br>
+💙 I Wish You Adventure…<br>
+🌸 I Wish You Us…<br><br>
+🎂 Happiest Birthday ✨
+    </p>
+    <button onclick="back()">Back</button>
+  </div>
+</section>
+
+<section id="bonus" class="hidden">
+  <div class="card">
+    <p>
+Did you know? 🎂<br>
+The world got a little luckier the day you were born… 💖<br><br>
+So tell me… do you love me? 😌💕
+    </p>
+    <button onclick="yes()">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+    <br><br>
+    <button onclick="back()">Back</button>
+  </div>
+</section>
+
+<script>
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function show(id) {
+  document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function back() {
+  document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+  document.getElementById('gifts').classList.remove('hidden');
+}
+
+function yes() {
+  alert("I knew it 😌💕");
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.top = Math.random() * 100 + "px";
+  btn.style.left = Math.random() * 100 + "px";
+}
+</script>
+
+</body>
+</html>
